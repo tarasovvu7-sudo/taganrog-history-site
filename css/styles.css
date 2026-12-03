@@ -537,6 +537,7 @@ body > main#main-content section.developer-bio .dev-portrait {
   shape-outside: circle(50%);
   border-radius: 50%;
   object-fit: cover;
+  object-position: 55% 25%;
   border: 3px solid #fbf9f4;
   outline: 1px solid #1c2229;
 }
