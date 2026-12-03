@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Форма обратной связи путеводителя по Таганрогу с валидацией средствами HTML5 и CSS.">
+  <title>Обратная связь — Таганрог</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Перейти к основному содержанию</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-title">Таганрог</span>
+        <span class="brand-subtitle">Историко-краеведческий путеводитель · Вариант № 3</span>
+      </a>
+      <div class="header-meta">
+        <div>Раздел: <strong>Обратная связь</strong></div>
+        <div>Валидация HTML5 &amp; CSS</div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="site-nav" aria-label="Основная навигация">
+    <div class="nav-inner">
+      <ul>
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="history.html">История</a></li>
+        <li><a href="infrastructure.html">Инфраструктура</a></li>
+        <li><a href="culture.html">Культура</a></li>
+        <li><a href="about.html">О разработчике</a></li>
+        <li><a href="contact.html" aria-current="page">Обратная связь</a></li>
+        <li><a href="southpark.html">South Park (CSS)</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <section class="page-intro">
+      <div class="breadcrumbs"><a href="index.html">Главная</a> / Обратная связь</div>
+      <h1>Написать редакции путеводителя</h1>
+      <p>Предложите исторический факт, архивную фотографию Таганрога или оставьте отзыв о сайте. Проверка полей выполняется средствами HTML5 и псевдоклассов CSS.</p>
+    </section>
+
+    <section class="contact-section" aria-labelledby="form-heading">
+      <form id="contact-form" action="#" method="post">
+        <h2 id="form-heading">Форма обратной связи</h2>
+
+        <fieldset>
+          <legend>Контактные данные</legend>
+
+          <div class="form-group">
+            <label for="user-name">Ваше имя <span class="req-mark">*</span></label>
+            <input
+              type="text"
+              id="user-name"
+              name="name"
+              placeholder="Например, Анна Чехова"
+              minlength="2"
+              maxlength="60"
+              pattern="[А-Яа-яЁёA-Za-z\s\-]{2,60}"
+              required>
+            <span class="field-hint">От 2 до 60 символов, только буквы, пробелы и дефис.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="user-email">Электронная почта <span class="req-mark">*</span></label>
+            <input
+              type="email"
+              id="user-email"
+              name="email"
+              placeholder="name@example.ru"
+              required>
+            <span class="field-hint">Введите корректный адрес вида name@domain.ru.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="user-district">Ваш район Таганрога (необязательно)</label>
+            <input
+              type="text"
+              id="user-district"
+              name="district"
+              list="taganrog-districts"
+              placeholder="Выберите или введите район">
+            <datalist id="taganrog-districts">
+              <option value="Центральный (Исторический)"></option>
+              <option value="Приморский"></option>
+              <option value="Русское поле"></option>
+              <option value="Северный"></option>
+              <option value="Простоквашино"></option>
+            </datalist>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Содержание обращения</legend>
+
+          <div class="form-group">
+            <label for="message-topic">Тема обращения</label>
+            <select id="message-topic" name="topic">
+              <optgroup label="Материалы сайта">
+                <option value="history">Дополнение к разделу «История»</option>
+                <option value="culture">Театры, музеи и культура</option>
+                <option value="infra">Транспорт и инфраструктура</option>
+              </optgroup>
+              <optgroup label="Технические вопросы">
+                <option value="feedback">Отзыв о проекте</option>
+                <option value="bug">Сообщить об ошибке вёрстки</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="user-message">Сообщение <span class="req-mark">*</span></label>
+            <textarea
+              id="user-message"
+              name="message"
+              rows="5"
+              minlength="10"
+              maxlength="1000"
+              placeholder="Расскажите о вашей идее, вопросе или исторической заметке..."
+              required></textarea>
+            <span class="field-hint">Минимум 10 символов. При корректном заполнении левая рамка станет зелёной.</span>
+          </div>
+
+          <div class="checkbox-group">
+            <input type="checkbox" id="consent" name="consent" required>
+            <label for="consent">Подтверждаю корректность введённых данных для обработки учебного обращения.</label>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button type="submit">Отправить сообщение</button>
+          <button type="reset">Очистить форму</button>
+          <button type="button" disabled title="Демонстрация псевдокласса :disabled">Архив писем (закрыт)</button>
+        </div>
+
+        <output id="form-status" for="user-name user-email user-message" aria-live="polite"></output>
+      </form>
+
+      <aside class="contact-info" aria-labelledby="contacts-heading">
+        <h3 id="contacts-heading">Справочные контакты</h3>
+        <address>
+          <strong>Редакция учебного проекта «Таганрог»</strong><br>
+          347900, Ростовская область, г. Таганрог,<br>
+          ул. Петровская, исторический центр<br>
+          E-mail: <a href="mailto:taganrog.guide@example.ru">taganrog.guide@example.ru</a>
+        </address>
+        <hr>
+        <h4>Как работает валидация</h4>
+        <p>
+          Поля используют атрибуты HTML5 (<code>required</code>, <code>type="email"</code>, <code>minlength</code>,
+          <code>pattern</code>) и CSS-псевдоклассы <code>:valid</code>, <code>:invalid</code>,
+          <code>:placeholder-shown</code>, <code>:focus</code> и <code>:checked</code>.
+        </p>
+      </aside>
+    </section>
+  </main>
+
+  <a class="back-to-top" href="#top" aria-label="Вернуться наверх">↑</a>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p><strong>Таганрог — Историко-краеведческий путеводитель</strong></p>
+        <small>Учебный проект по HTML5 и SCSS · Вариант № 3 · © 2026</small>
+      </div>
+      <nav aria-label="Навигация в подвале">
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="history.html">История</a></li>
+          <li><a href="infrastructure.html">Инфраструктура</a></li>
+          <li><a href="culture.html">Культура</a></li>
+          <li><a href="about.html">О разработчике</a></li>
+          <li><a href="contact.html">Обратная связь</a></li>
+          <li><a href="southpark.html">South Park</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

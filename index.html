@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Таганрог — историко-краеведческий путеводитель: история основания Петром I, архитектура, инфраструктура, культура и события города у Азовского моря.">
+  <meta name="author" content="Глеб Пузин">
+  <title>Таганрог — Историко-краеведческий путеводитель</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    /* Внутренняя таблица стилей для акцентов главной страницы */
+    .quick-quote {
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Перейти к основному содержанию</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-title">Таганрог</span>
+        <span class="brand-subtitle">Историко-краеведческий путеводитель · Вариант № 3</span>
+      </a>
+      <div class="header-meta">
+        <div>Основан <time datetime="1698-09-12">12 сентября 1698 года</time></div>
+        <div>Координаты: <data value="47.2362,38.8969">47°14′ с. ш. 38°53′ в. д.</data></div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="site-nav" aria-label="Основная навигация">
+    <div class="nav-inner">
+      <ul>
+        <li><a href="index.html" aria-current="page">Главная</a></li>
+        <li><a href="history.html">История</a></li>
+        <li><a href="infrastructure.html">Инфраструктура</a></li>
+        <li><a href="culture.html">Культура</a></li>
+        <li><a href="about.html">О разработчике</a></li>
+        <li><a href="contact.html">Обратная связь</a></li>
+        <li><a href="southpark.html">South Park (CSS)</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <section id="hero" class="editorial-flow">
+      <div>
+        <span class="hero-kicker">Приазовье · Ростовская область · Город воинской славы</span>
+        <h1>Первая военно-морская база России на мысе Таганий Рог</h1>
+        <p class="lead-paragraph">
+          <dfn>Таганрог</dfn> — портовый и университетский город на северном побережье Таганрогского залива Азовского моря,
+          заложенный <mark>Петром I в 1698 году</mark> как Троицкая крепость и первая гавань регулярного российского флота.
+          Здесь впервые в истории страны применили регулярный градостроительный план, а позже выросли
+          <strong>Антон Павлович Чехов</strong> и <strong>Фаина Раневская</strong>.
+        </p>
+        <p>
+          Исторический центр города до сих пор сохраняет малоэтажную купеческую застройку XIX века:
+          особняки из красного и охристого кирпича, чугунные балконы на Петровской улице,
+          знаменитую Каменную лестницу в <data value="188">188</data> ступеней и панораму на залив.
+          Город носит почётное звание <abbr title="Почётное звание Российской Федерации, присвоенное 3 ноября 2011 года">Города воинской славы</abbr>.
+        </p>
+
+        <dl class="hero-facts">
+          <div>
+            <dt>Год основания</dt>
+            <dd>1698</dd>
+          </div>
+          <div>
+            <dt>Площадь</dt>
+            <dd>95 км<sup>2</sup></dd>
+          </div>
+          <div>
+            <dt>Население</dt>
+            <dd>≈ 242 тыс.</dd>
+          </div>
+        </dl>
+
+        <blockquote class="quick-quote">
+          <q>Как много в Таганроге солнца, чистого неба и спокойной морской шири.</q>
+          <cite>Из писем и воспоминаний о приморском Таганроге</cite>
+        </blockquote>
+      </div>
+
+      <figure class="hero-figure">
+        <picture>
+          <source srcset="img/stone-steps.jpg" type="image/jpeg">
+          <img src="img/stone-steps.jpg" alt="Каменная лестница в Таганроге, ведущая к Пушкинской набережной">
+        </picture>
+        <span class="figure-tag">Архитектурный символ · 1823</span>
+        <figcaption>
+          <span>Каменная (Депальдовская) лестница</span>
+          <span>Петровская → Набережная</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="gallery-section" aria-labelledby="gallery-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="gallery-heading">Фотолетопись города</h2>
+          <p>Семь ключевых мест, определяющих облик Таганрога — от петровских памятников и чеховских кварталов до обновлённой трамвайной линии.</p>
+        </div>
+        <span class="section-index">01 / Галерея · 7 снимков</span>
+      </div>
+
+      <div class="gallery-grid">
+        <figure>
+          <div class="photo-wrap">
+            <img src="img/alferaki-palace.jpg" alt="Дворец Алфераки на улице Фрунзе в Таганроге" loading="lazy">
+          </div>
+          <figcaption>
+            <strong>Дворец Алфераки</strong>
+            Особняк 1848 года по проекту архитектора А. И. Штакеншнейдера; ныне Историко-краеведческий музей.
+          </figcaption>
+        </figure>
+
+        <figure>
+          <div class="photo-wrap">
+            <img src="img/peter-monument.jpg" alt="Памятник Петру I в Таганроге работы Марка Антокольского" loading="lazy">
+          </div>
+          <figcaption>
+            <strong>Памятник Петру I</strong>
+            Бронзовая скульптура М. М. Антокольского (1903), установленная к 200-летию основания города.
+          </figcaption>
+        </figure>
+
+        <figure>
+          <div class="photo-wrap">
+            <img src="img/chekhov-house.jpg" alt="Мемориальный музей «Домик Чехова» в Таганроге" loading="lazy">
+          </div>
+          <figcaption>
+            <strong>Домик Чехова</strong>
+            Небольшой флигель 1850 года, в котором 29 января 1860 года родился Антон Павлович Чехов.
+          </figcaption>
+        </figure>
+
+        <figure>
+          <div class="photo-wrap">
+            <img src="img/pushkin-embankment.jpg" alt="Пушкинская набережная у Таганрогского залива" loading="lazy">
+          </div>
+          <figcaption>
+            <strong>Пушкинская набережная</strong>
+            Приморский бульвар у подножия мыса, открытый после масштабной реконструкции береговой линии.
+          </figcaption>
+        </figure>
+
+        <figure>
+          <div class="photo-wrap">
+            <img src="img/chekhov-theater.jpg" alt="Таганрогский драматический театр имени А. П. Чехова" loading="lazy">
+          </div>
+          <figcaption>
+            <strong>Театр им. А. П. Чехова</strong>
+            Один из старейших театров юга России (основан в 1827 году); здание построено в 1866 году.
+          </figcaption>
+        </figure>
+
+        <figure>
+          <div class="photo-wrap">
+            <img src="img/sundial-taganrog.jpg" alt="Солнечные часы у Каменной лестницы в Таганроге" loading="lazy">
+          </div>
+          <figcaption>
+            <strong>Солнечные часы (1833)</strong>
+            Старейшие действующие солнечные часы в России, установленные у начала Каменной лестницы.
+          </figcaption>
+        </figure>
+
+        <figure>
+          <div class="photo-wrap">
+            <img src="img/taganrog-tram.jpg" alt="Трамвай на перекрёстке улиц Фрунзе и переулка Глушко в Таганроге" loading="lazy">
+          </div>
+          <figcaption>
+            <strong>Таганрогский трамвай</strong>
+            Полностью модернизированная трамвайная сеть — визитная карточка городского транспорта.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="news-section" aria-labelledby="news-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="news-heading">Актуальные события города</h2>
+          <p>Культурная повестка, городские проекты и фестивали Таганрога.</p>
+        </div>
+        <span class="section-index">02 / Хроника</span>
+      </div>
+
+      <div class="news-grid">
+        <article class="news-card">
+          <div>
+            <div class="news-meta">
+              <time datetime="2026-05-15">15 мая 2026</time>
+              <span class="news-rubric">Фестиваль</span>
+            </div>
+            <h3>Чеховский книжный фестиваль на Петровской</h3>
+            <p>
+              Ежегодный майский фестиваль объединит издателей, писателей и театральные студии
+              на открытых площадках у библиотеки им. А. П. Чехова и в сквере у Дворца Алфераки.
+            </p>
+          </div>
+          <details>
+            <summary>Программа мероприятий</summary>
+            <p>Запланированы лекции о литературе XIX века, книжная ярмарка, вечерние читки рассказов Чехова и экскурсии по «чеховскому кварталу».</p>
+          </details>
+        </article>
+
+        <article class="news-card">
+          <div>
+            <div class="news-meta">
+              <time datetime="2026-08-27">27 августа 2026</time>
+              <span class="news-rubric">Культура</span>
+            </div>
+            <h3>«Зонтичное утро» к дню рождения Фаины Раневской</h3>
+            <p>
+              В конце августа город традиционно отмечает день рождения великой актрисы:
+              на улице Фрунзе у дома, где выросла Фаина Георгиевна, пройдут уличные спектакли и кинопоказы.
+            </p>
+          </div>
+          <details>
+            <summary>Подробности площадки</summary>
+            <p>Центральная точка праздника — сквер у памятника Раневской и историческое здание на ул. Фрунзе, 10.</p>
+          </details>
+        </article>
+
+        <article class="news-card">
+          <div>
+            <div class="news-meta">
+              <time datetime="2026-09-12">12 сентября 2026</time>
+              <span class="news-rubric">Городская среда</span>
+            </div>
+            <h3>День города и развитие Пушкинской набережной</h3>
+            <p>
+              К годовщине основания Таганрога открываются новые пешеходные маршруты вдоль залива,
+              обновлённые смотровые террасы и вечерняя архитектурная подсветка Каменной лестницы.
+            </p>
+          </div>
+          <details>
+            <summary>Что нового на набережной</summary>
+            <p>Проложены велодорожки, обустроены зоны тихого отдыха у воды и информационные стенды с архивными картами порта XVIII–XIX веков.</p>
+          </details>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <a class="back-to-top" href="#top" aria-label="Вернуться наверх">↑</a>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p><strong>Таганрог — Историко-краеведческий путеводитель</strong></p>
+        <small>Учебный проект по HTML5 и SCSS · Вариант № 3 · © 2026</small>
+      </div>
+      <nav aria-label="Навигация в подвале">
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="history.html">История</a></li>
+          <li><a href="infrastructure.html">Инфраструктура</a></li>
+          <li><a href="culture.html">Культура</a></li>
+          <li><a href="about.html">О разработчике</a></li>
+          <li><a href="contact.html">Обратная связь</a></li>
+          <li><a href="southpark.html">South Park</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <noscript>
+    <p style="text-align:center;padding:8px;">JavaScript отключён — основные разделы сайта полностью доступны без скриптов.</p>
+  </noscript>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

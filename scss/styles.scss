@@ -1,0 +1,2037 @@
+// ============================================================================
+// Таганрог — Историко-краеведческий путеводитель
+// Стилизация на SCSS с переменными, миксинами, наследованием и вложенностью
+// ============================================================================
+
+// --- Переменные ---
+$bg-paper: #f6f2e9;
+$bg-surface: #fbf9f4;
+$bg-muted: #ece5d8;
+$bg-ink: #1c2229;
+
+$ink-primary: #1c2229;
+$ink-secondary: #434c56;
+$ink-muted: #68717a;
+
+$accent-sea: #1e4d6b;
+$accent-sea-dark: #15384f;
+$accent-terracotta: #a84a32;
+$accent-ochre: #b5803b;
+$accent-valid: #2d6a4f;
+$accent-invalid: #b23a2c;
+
+$border-hairline: #d4cbb9;
+$border-strong: #1c2229;
+
+$font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+$font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+$font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+$spacing-unit: 8px;
+$container-max: 1180px;
+$radius-sm: 2px;
+$transition-fast: 0.2s ease;
+
+// --- Миксины ---
+@mixin flex-center($direction: row) {
+  display: flex;
+  flex-direction: $direction;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin flex-between($align: center) {
+  display: flex;
+  justify-content: space-between;
+  align-items: $align;
+}
+
+@mixin button-style($bg: $accent-sea, $color: $bg-surface, $hover-bg: $accent-sea-dark) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-unit;
+  padding: ($spacing-unit * 1.5) ($spacing-unit * 3);
+  background-color: $bg;
+  color: $color;
+  border: 1px solid $bg;
+  border-radius: $radius-sm;
+  font-family: $font-mono;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color $transition-fast, color $transition-fast, border-color $transition-fast;
+
+  &:hover {
+    background-color: $hover-bg;
+    border-color: $hover-bg;
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $accent-terracotta;
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: $ink-muted;
+    border-color: $ink-muted;
+  }
+}
+
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == tablet {
+    @media (max-width: 960px) {
+      @content;
+    }
+  } @else if $breakpoint == mobile {
+    @media (max-width: 640px) {
+      @content;
+    }
+  }
+}
+
+// --- Шаблоны для наследования (@extend) ---
+%editorial-card {
+  background-color: $bg-surface;
+  border: 1px solid $border-hairline;
+  padding: $spacing-unit * 3;
+}
+
+%mono-label {
+  font-family: $font-mono;
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $ink-muted;
+}
+
+%section-frame {
+  padding: ($spacing-unit * 6) 0;
+  border-bottom: 1px solid $border-hairline;
+}
+
+// --- Универсальный селектор и базовые правила ---
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+html:lang(ru) {
+  quotes: '«' '»' '„' '“';
+}
+
+::selection {
+  background-color: $accent-sea;
+  color: $bg-surface;
+}
+
+// --- Древовидная структура документа ---
+body {
+  margin: 0;
+  padding: 0;
+  background-color: $bg-paper;
+  color: $ink-primary;
+  font-family: $font-sans;
+  line-height: 1.65;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+
+  // Ссылка пропуска к контенту
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: $bg-ink;
+    color: $bg-surface;
+    padding: $spacing-unit ($spacing-unit * 2);
+    z-index: 1000;
+
+    &:focus {
+      left: $spacing-unit * 2;
+      top: $spacing-unit * 2;
+    }
+  }
+
+  // Шапка издания (мастхед)
+  > header.site-header {
+    background-color: $bg-paper;
+    border-bottom: 2px solid $border-strong;
+    padding: ($spacing-unit * 2.5) 0 ($spacing-unit * 2);
+
+    .header-inner {
+      @include flex-between(baseline);
+      max-width: $container-max;
+      margin: 0 auto;
+      padding: 0 ($spacing-unit * 3);
+      gap: $spacing-unit * 2;
+
+      @include respond-to(mobile) {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 0 ($spacing-unit * 2);
+      }
+
+      .brand {
+        text-decoration: none;
+        color: $ink-primary;
+        display: flex;
+        flex-direction: column;
+
+        .brand-title {
+          font-family: $font-serif;
+          font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+          font-weight: 700;
+          line-height: 1.05;
+          letter-spacing: -0.01em;
+        }
+
+        .brand-subtitle {
+          @extend %mono-label;
+          margin-top: 4px;
+          color: $accent-terracotta;
+        }
+      }
+
+      .header-meta {
+        @extend %mono-label;
+        text-align: right;
+        line-height: 1.5;
+
+        @include respond-to(mobile) {
+          text-align: left;
+        }
+
+        data {
+          color: $ink-primary;
+          font-weight: 500;
+        }
+      }
+    }
+  }
+
+  // Навигация (position: sticky)
+  > nav.site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: $bg-surface;
+    border-bottom: 1px solid $border-hairline;
+
+    .nav-inner {
+      max-width: $container-max;
+      margin: 0 auto;
+      padding: 0 ($spacing-unit * 3);
+      @include flex-between(center);
+
+      @include respond-to(mobile) {
+        padding: 0 ($spacing-unit * 2);
+      }
+    }
+
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+
+      li {
+        &:first-child a {
+          padding-left: 0;
+        }
+
+        &:last-child a {
+          color: $accent-terracotta;
+        }
+
+        a {
+          display: block;
+          padding: ($spacing-unit * 1.75) ($spacing-unit * 2);
+          font-family: $font-mono;
+          font-size: 0.78rem;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+          text-decoration: none;
+          border-bottom: 2px solid transparent;
+          transition: color $transition-fast, border-color $transition-fast;
+
+          &:link {
+            color: $ink-secondary;
+          }
+
+          &:visited {
+            color: $ink-secondary;
+          }
+
+          &:hover:not([aria-current='page']) {
+            color: $accent-sea;
+            border-bottom-color: $border-hairline;
+          }
+
+          &:active {
+            color: $accent-terracotta;
+          }
+
+          &:focus-visible {
+            outline: 2px solid $accent-sea;
+            outline-offset: -2px;
+          }
+
+          &[aria-current='page'] {
+            color: $ink-primary;
+            font-weight: 600;
+            border-bottom-color: $accent-sea;
+          }
+
+          @include respond-to(mobile) {
+            padding: ($spacing-unit * 1.25) ($spacing-unit * 1.25);
+            font-size: 0.72rem;
+          }
+        }
+      }
+    }
+  }
+
+  // Основной контейнер
+  > main#main-content {
+    flex: 1;
+    width: 100%;
+    max-width: $container-max;
+    margin: 0 auto;
+    padding: 0 ($spacing-unit * 3) ($spacing-unit * 8);
+
+    @include respond-to(mobile) {
+      padding: 0 ($spacing-unit * 2) ($spacing-unit * 6);
+    }
+
+    // Общая типографика внутри main
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: $font-serif;
+      color: $ink-primary;
+      line-height: 1.15;
+      margin-top: 0;
+    }
+
+    h1 {
+      font-size: clamp(2.3rem, 4.5vw, 3.6rem);
+      font-weight: 700;
+      margin-bottom: $spacing-unit * 2;
+    }
+
+    h2 {
+      font-size: clamp(1.7rem, 2.8vw, 2.25rem);
+      font-weight: 600;
+      margin-bottom: $spacing-unit * 2;
+      position: relative;
+
+      &::after {
+        content: '';
+        display: block;
+        width: 48px;
+        height: 2px;
+        background-color: $accent-terracotta;
+        margin-top: $spacing-unit;
+      }
+    }
+
+    // Комбинатор соседних элементов (A + B)
+    h2 + p {
+      font-size: 1.06rem;
+      color: $ink-secondary;
+      max-width: 72ch;
+    }
+
+    h3 {
+      font-size: 1.38rem;
+      font-weight: 600;
+      margin-bottom: $spacing-unit;
+    }
+
+    h4 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: $spacing-unit;
+    }
+
+    p {
+      margin-top: 0;
+      margin-bottom: $spacing-unit * 2;
+    }
+
+    a[target='_blank']::after {
+      content: ' ↗';
+      font-family: $font-mono;
+      font-size: 0.8em;
+    }
+
+    abbr[title] {
+      text-decoration: underline dotted $accent-sea;
+      cursor: help;
+    }
+
+    mark {
+      background-color: rgba($accent-ochre, 0.24);
+      color: $ink-primary;
+      padding: 0 4px;
+    }
+
+    code,
+    kbd {
+      font-family: $font-mono;
+      font-size: 0.88em;
+      background-color: $bg-muted;
+      padding: 2px 6px;
+      border: 1px solid $border-hairline;
+      border-radius: $radius-sm;
+    }
+
+    hr {
+      border: 0;
+      border-top: 1px solid $border-hairline;
+      margin: ($spacing-unit * 4) 0;
+    }
+
+    blockquote {
+      margin: ($spacing-unit * 3) 0;
+      padding: ($spacing-unit * 2.5) ($spacing-unit * 3);
+      background-color: $bg-surface;
+      border-left: 3px solid $accent-sea;
+      font-family: $font-serif;
+      font-size: 1.32rem;
+      font-style: italic;
+      color: $ink-primary;
+
+      cite {
+        display: block;
+        margin-top: $spacing-unit;
+        font-family: $font-mono;
+        font-style: normal;
+        font-size: 0.76rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: $ink-muted;
+      }
+    }
+
+    // Статическое позиционирование (явное требование)
+    .editorial-flow {
+      position: static;
+    }
+
+    // Секция Hero (Главная страница)
+    section#hero {
+      @extend %section-frame;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: $spacing-unit * 5;
+      align-items: start;
+
+      @include respond-to(tablet) {
+        grid-template-columns: 1fr;
+        gap: $spacing-unit * 3;
+      }
+
+      .hero-kicker {
+        @extend %mono-label;
+        color: $accent-terracotta;
+        margin-bottom: $spacing-unit * 1.5;
+        display: block;
+      }
+
+      .lead-paragraph {
+        font-size: 1.12rem;
+        line-height: 1.72;
+        color: $ink-secondary;
+
+        &::first-letter {
+          font-family: $font-serif;
+          font-size: 3.4rem;
+          line-height: 0.85;
+          float: left;
+          padding-right: 10px;
+          padding-top: 4px;
+          color: $accent-terracotta;
+          font-weight: 700;
+        }
+      }
+
+      .hero-facts {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        border-top: 1px solid $border-hairline;
+        border-bottom: 1px solid $border-hairline;
+        margin: ($spacing-unit * 3) 0;
+        padding: ($spacing-unit * 2) 0;
+        gap: $spacing-unit * 2;
+
+        @include respond-to(mobile) {
+          grid-template-columns: 1fr;
+        }
+
+        dt {
+          @extend %mono-label;
+        }
+
+        dd {
+          margin: 4px 0 0;
+          font-family: $font-serif;
+          font-size: 1.4rem;
+          font-weight: 600;
+          color: $ink-primary;
+        }
+      }
+
+      .hero-figure {
+        position: relative;
+        margin: 0;
+        background-color: $bg-surface;
+        border: 1px solid $border-hairline;
+        padding: $spacing-unit * 1.5;
+
+        img {
+          width: 100%;
+          height: 410px;
+          object-fit: cover;
+          display: block;
+
+          @include respond-to(mobile) {
+            height: 260px;
+          }
+        }
+
+        .figure-tag {
+          position: absolute;
+          top: $spacing-unit * 3;
+          left: $spacing-unit * 3;
+          background-color: rgba($bg-ink, 0.86);
+          color: $bg-surface;
+          font-family: $font-mono;
+          font-size: 0.72rem;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          padding: 4px 10px;
+        }
+
+        figcaption {
+          margin-top: $spacing-unit * 1.5;
+          font-size: 0.86rem;
+          color: $ink-muted;
+          display: flex;
+          justify-content: space-between;
+          gap: $spacing-unit * 2;
+        }
+      }
+    }
+
+    // Галерея города (адаптивная сетка)
+    section.gallery-section {
+      @extend %section-frame;
+
+      .section-head {
+        @include flex-between(flex-end);
+        margin-bottom: $spacing-unit * 3;
+        flex-wrap: wrap;
+        gap: $spacing-unit * 2;
+
+        .section-index {
+          @extend %mono-label;
+        }
+      }
+
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: $spacing-unit * 2.5;
+
+        @include respond-to(tablet) {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        @include respond-to(mobile) {
+          grid-template-columns: 1fr;
+        }
+
+        // Комбинатор дочерних элементов (A > B)
+        > figure {
+          margin: 0;
+          background-color: $bg-surface;
+          border: 1px solid $border-hairline;
+          display: flex;
+          flex-direction: column;
+          overflow: hidden;
+          transition: border-color $transition-fast;
+
+          &:hover {
+            border-color: $accent-sea;
+
+            img {
+              transform: scale(1.03);
+            }
+          }
+
+          &:first-child {
+            grid-column: span 2;
+
+            @include respond-to(mobile) {
+              grid-column: span 1;
+            }
+
+            .photo-wrap img {
+              height: 310px;
+            }
+          }
+
+          .photo-wrap {
+            overflow: hidden;
+            background-color: $bg-muted;
+
+            img {
+              width: 100%;
+              height: 230px;
+              object-fit: cover;
+              display: block;
+              transition: transform 0.35s ease;
+            }
+          }
+
+          figcaption {
+            padding: ($spacing-unit * 1.75) ($spacing-unit * 2);
+            font-size: 0.9rem;
+            color: $ink-secondary;
+            border-top: 1px solid $border-hairline;
+            flex: 1;
+
+            strong {
+              display: block;
+              font-family: $font-serif;
+              font-size: 1.15rem;
+              color: $ink-primary;
+              margin-bottom: 4px;
+            }
+          }
+        }
+      }
+    }
+
+    // Блок актуальных событий
+    section.news-section {
+      @extend %section-frame;
+
+      .news-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: $spacing-unit * 3;
+
+        @include respond-to(tablet) {
+          grid-template-columns: 1fr;
+        }
+
+        article.news-card {
+          @extend %editorial-card;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+
+          &:nth-of-type(odd) {
+            border-top: 3px solid $accent-sea;
+          }
+
+          &:nth-of-type(even) {
+            border-top: 3px solid $accent-terracotta;
+          }
+
+          .news-meta {
+            @include flex-between(center);
+            margin-bottom: $spacing-unit * 1.5;
+
+            time {
+              @extend %mono-label;
+              color: $accent-sea;
+            }
+
+            .news-rubric {
+              @extend %mono-label;
+            }
+          }
+
+          p {
+            color: $ink-secondary;
+            font-size: 0.95rem;
+          }
+
+          details {
+            margin-top: $spacing-unit;
+            border-top: 1px solid $border-hairline;
+            padding-top: $spacing-unit * 1.25;
+
+            summary {
+              @extend %mono-label;
+              color: $accent-sea;
+              cursor: pointer;
+
+              &:hover {
+                color: $accent-terracotta;
+              }
+            }
+
+            p {
+              margin-top: $spacing-unit;
+              margin-bottom: 0;
+              font-size: 0.9rem;
+            }
+          }
+        }
+      }
+    }
+
+    // Заголовок внутренних страниц
+    section.page-intro {
+      padding: ($spacing-unit * 5) 0 ($spacing-unit * 4);
+      border-bottom: 1px solid $border-hairline;
+
+      .breadcrumbs {
+        @extend %mono-label;
+        margin-bottom: $spacing-unit * 1.5;
+
+        a {
+          color: $accent-sea;
+          text-decoration: none;
+
+          &:hover {
+            text-decoration: underline;
+          }
+        }
+      }
+    }
+
+    // Страница «О разработчике» (float + shape-outside + столбчатая диаграмма)
+    section.developer-bio {
+      @extend %section-frame;
+      display: flow-root;
+
+      .dev-portrait {
+        float: left;
+        width: 240px;
+        height: 240px;
+        margin: 0 ($spacing-unit * 4) ($spacing-unit * 2) 0;
+        shape-outside: circle(50%);
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid $bg-surface;
+        outline: 1px solid $border-strong;
+
+        @include respond-to(mobile) {
+          float: none;
+          display: block;
+          margin: 0 auto ($spacing-unit * 3);
+          shape-outside: none;
+        }
+      }
+
+      .bio-aside {
+        @extend %editorial-card;
+        margin-top: $spacing-unit * 3;
+        background-color: $bg-muted;
+
+        dl {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: $spacing-unit * 2;
+          margin: 0;
+
+          @include respond-to(tablet) {
+            grid-template-columns: repeat(2, 1fr);
+          }
+
+          dt {
+            @extend %mono-label;
+          }
+
+          dd {
+            margin: 4px 0 0;
+            font-weight: 500;
+          }
+        }
+      }
+    }
+
+    // Горизонтальная столбчатая диаграмма навыков
+    section.skills-section {
+      @extend %section-frame;
+
+      .skills-chart {
+        @extend %editorial-card;
+        display: flex;
+        flex-direction: column;
+        gap: $spacing-unit * 2.5;
+
+        .skill-row {
+          display: grid;
+          grid-template-columns: 200px 1fr 64px;
+          align-items: center;
+          gap: $spacing-unit * 2;
+
+          @include respond-to(mobile) {
+            grid-template-columns: 1fr 56px;
+          }
+
+          .skill-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+          }
+
+          .skill-track {
+            height: 22px;
+            background-color: $bg-muted;
+            border: 1px solid $border-hairline;
+            position: relative;
+            overflow: hidden;
+
+            @include respond-to(mobile) {
+              grid-column: 1 / -1;
+              order: 3;
+            }
+
+            .skill-fill {
+              height: 100%;
+              background-color: $accent-sea;
+              position: relative;
+
+              &::after {
+                content: '';
+                position: absolute;
+                right: 0;
+                top: 0;
+                bottom: 0;
+                width: 4px;
+                background-color: $accent-terracotta;
+              }
+            }
+          }
+
+          .skill-percent {
+            font-family: $font-mono;
+            font-size: 0.88rem;
+            font-weight: 600;
+            text-align: right;
+            color: $accent-sea;
+          }
+        }
+      }
+
+      .meters-grid {
+        margin-top: $spacing-unit * 3;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: $spacing-unit * 2.5;
+
+        @include respond-to(mobile) {
+          grid-template-columns: 1fr;
+        }
+
+        .meter-card {
+          @extend %editorial-card;
+
+          label {
+            display: flex;
+            justify-content: space-between;
+            @extend %mono-label;
+            color: $ink-primary;
+            margin-bottom: $spacing-unit;
+          }
+
+          progress,
+          meter {
+            width: 100%;
+            height: 14px;
+            accent-color: $accent-sea;
+          }
+        }
+      }
+    }
+
+    // Страница «История города» — таблица событий
+    section.history-table-section {
+      @extend %section-frame;
+
+      .table-wrapper {
+        overflow-x: auto;
+        border: 1px solid $border-hairline;
+        background-color: $bg-surface;
+      }
+
+      table.history-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+
+        caption {
+          caption-side: top;
+          text-align: left;
+          padding: ($spacing-unit * 2) ($spacing-unit * 2.5);
+          font-family: $font-serif;
+          font-size: 1.3rem;
+          font-weight: 600;
+          background-color: $bg-muted;
+          border-bottom: 1px solid $border-hairline;
+        }
+
+        > thead > tr {
+          background-color: $bg-ink;
+          color: $bg-surface;
+
+          th {
+            padding: ($spacing-unit * 1.75) ($spacing-unit * 2);
+            font-family: $font-mono;
+            font-size: 0.76rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-weight: 500;
+          }
+        }
+
+        tbody {
+          tr {
+            border-bottom: 1px solid $border-hairline;
+            transition: background-color $transition-fast;
+
+            &:nth-child(even) {
+              background-color: rgba($bg-muted, 0.45);
+            }
+
+            &:hover {
+              background-color: rgba($accent-sea, 0.07);
+            }
+
+            &[data-era='imperial'] td:first-child {
+              border-left: 3px solid $accent-sea;
+            }
+
+            &[data-era='soviet'] td:first-child {
+              border-left: 3px solid $accent-terracotta;
+            }
+
+            &[data-era='modern'] td:first-child {
+              border-left: 3px solid $accent-ochre;
+            }
+
+            // Комбинатор общих родственных элементов (A ~ B)
+            &.era-marker ~ tr {
+              font-size: 0.96rem;
+            }
+
+            td {
+              padding: ($spacing-unit * 1.75) ($spacing-unit * 2);
+              vertical-align: top;
+
+              &:first-child {
+                font-family: $font-mono;
+                font-weight: 600;
+                white-space: nowrap;
+                color: $accent-sea;
+              }
+            }
+          }
+        }
+
+        tfoot tr td {
+          padding: ($spacing-unit * 1.5) ($spacing-unit * 2);
+          background-color: $bg-muted;
+          @extend %mono-label;
+          color: $ink-secondary;
+        }
+      }
+    }
+
+    // Страница «Инфраструктура»
+    section.infra-grid {
+      @extend %section-frame;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: $spacing-unit * 4;
+
+      @include respond-to(tablet) {
+        grid-template-columns: 1fr;
+      }
+
+      .map-frame {
+        @extend %editorial-card;
+        padding: $spacing-unit * 1.5;
+
+        iframe {
+          width: 100%;
+          height: 380px;
+          border: 1px solid $border-hairline;
+          display: block;
+        }
+
+        .map-caption {
+          @extend %mono-label;
+          margin-top: $spacing-unit * 1.25;
+          display: flex;
+          justify-content: space-between;
+        }
+      }
+
+      .districts-list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: $spacing-unit * 2;
+        list-style: none;
+        padding: 0;
+        margin: ($spacing-unit * 2) 0 0;
+
+        @include respond-to(mobile) {
+          grid-template-columns: 1fr;
+        }
+
+        li {
+          @extend %editorial-card;
+          padding: $spacing-unit * 2;
+
+          strong {
+            display: block;
+            font-family: $font-serif;
+            font-size: 1.15rem;
+            margin-bottom: 4px;
+            color: $accent-sea;
+          }
+        }
+      }
+    }
+
+    section.transport-section {
+      @extend %section-frame;
+
+      .transport-layout {
+        display: grid;
+        grid-template-columns: 1fr 1.15fr;
+        gap: $spacing-unit * 4;
+        align-items: start;
+
+        @include respond-to(tablet) {
+          grid-template-columns: 1fr;
+        }
+
+        figure {
+          margin: 0;
+          @extend %editorial-card;
+          padding: $spacing-unit * 1.5;
+
+          img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            display: block;
+          }
+
+          figcaption {
+            margin-top: $spacing-unit;
+            font-size: 0.88rem;
+            color: $ink-muted;
+          }
+        }
+
+        .transport-cards {
+          display: flex;
+          flex-direction: column;
+          gap: $spacing-unit * 2;
+
+          article {
+            @extend %editorial-card;
+            padding: $spacing-unit * 2.25;
+          }
+        }
+      }
+    }
+
+    // Страница «Культура и искусство»
+    section.culture-venues {
+      @extend %section-frame;
+
+      .venues-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: $spacing-unit * 3;
+
+        @include respond-to(tablet) {
+          grid-template-columns: 1fr;
+        }
+
+        article.venue-card {
+          @extend %editorial-card;
+          display: flex;
+          flex-direction: column;
+          gap: $spacing-unit * 1.5;
+
+          img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            border: 1px solid $border-hairline;
+          }
+
+          .venue-type {
+            @extend %mono-label;
+            color: $accent-terracotta;
+          }
+        }
+      }
+    }
+
+    section.culture-figures {
+      @extend %section-frame;
+
+      .figures-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: $spacing-unit * 2.5;
+
+        @include respond-to(tablet) {
+          grid-template-columns: 1fr;
+        }
+
+        article {
+          @extend %editorial-card;
+          border-top: 2px solid $border-strong;
+
+          .years {
+            @extend %mono-label;
+            color: $accent-sea;
+          }
+        }
+      }
+
+      .audio-box {
+        @extend %editorial-card;
+        margin-top: $spacing-unit * 3;
+        background-color: $bg-muted;
+
+        audio {
+          width: 100%;
+          margin-top: $spacing-unit;
+        }
+      }
+    }
+
+    // Страница «Обратная связь» — форма и валидация HTML5/CSS
+    section.contact-section {
+      @extend %section-frame;
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: $spacing-unit * 4;
+      align-items: start;
+
+      @include respond-to(tablet) {
+        grid-template-columns: 1fr;
+      }
+
+      form#contact-form {
+        @extend %editorial-card;
+
+        fieldset {
+          border: 1px solid $border-hairline;
+          padding: $spacing-unit * 3;
+          margin: 0 0 ($spacing-unit * 3);
+
+          legend {
+            @extend %mono-label;
+            color: $accent-sea;
+            padding: 0 ($spacing-unit * 1.25);
+          }
+        }
+
+        .form-group {
+          margin-bottom: $spacing-unit * 2.5;
+
+          label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 6px;
+            font-size: 0.94rem;
+
+            .req-mark {
+              color: $accent-terracotta;
+            }
+          }
+
+          // Комбинатор соседних элементов
+          label + input,
+          label + textarea,
+          label + select {
+            width: 100%;
+            padding: ($spacing-unit * 1.4) ($spacing-unit * 1.75);
+            font-family: $font-sans;
+            font-size: 0.96rem;
+            color: $ink-primary;
+            background-color: $bg-paper;
+            border: 1px solid $border-hairline;
+            border-radius: $radius-sm;
+            transition: border-color $transition-fast, background-color $transition-fast;
+
+            &::placeholder {
+              color: $ink-muted;
+              font-style: italic;
+            }
+
+            &:focus {
+              outline: none;
+              border-color: $accent-sea;
+              background-color: $bg-surface;
+            }
+
+            &:required:valid {
+              border-left: 4px solid $accent-valid;
+            }
+
+            &:required:not(:placeholder-shown):invalid {
+              border-left: 4px solid $accent-invalid;
+              background-color: rgba($accent-invalid, 0.05);
+            }
+          }
+
+          // Общий родственный комбинатор для подсказки валидации
+          input:required:not(:placeholder-shown):invalid ~ .field-hint,
+          textarea:required:not(:placeholder-shown):invalid ~ .field-hint {
+            color: $accent-invalid;
+            font-weight: 500;
+          }
+
+          .field-hint {
+            display: block;
+            margin-top: 6px;
+            font-family: $font-mono;
+            font-size: 0.74rem;
+            color: $ink-muted;
+          }
+        }
+
+        .checkbox-group {
+          display: flex;
+          align-items: flex-start;
+          gap: $spacing-unit * 1.25;
+          margin-bottom: $spacing-unit * 2.5;
+
+          input[type='checkbox'] {
+            margin-top: 4px;
+            accent-color: $accent-sea;
+            width: 18px;
+            height: 18px;
+
+            &:checked + label {
+              color: $ink-primary;
+              font-weight: 500;
+            }
+          }
+
+          label {
+            font-size: 0.9rem;
+            color: $ink-secondary;
+            cursor: pointer;
+          }
+        }
+
+        .form-actions {
+          display: flex;
+          flex-wrap: wrap;
+          gap: $spacing-unit * 1.5;
+          align-items: center;
+
+          button[type='submit'] {
+            @include button-style($accent-sea, $bg-surface, $accent-sea-dark);
+          }
+
+          button[type='reset'] {
+            @include button-style(transparent, $ink-primary, $bg-muted);
+            border-color: $border-strong;
+          }
+        }
+
+        output#form-status {
+          display: block;
+          margin-top: $spacing-unit * 2;
+          font-family: $font-mono;
+          font-size: 0.84rem;
+          color: $accent-valid;
+        }
+      }
+
+      aside.contact-info {
+        @extend %editorial-card;
+        background-color: $bg-muted;
+
+        address {
+          font-style: normal;
+          line-height: 1.8;
+          margin-bottom: $spacing-unit * 2;
+
+          a {
+            color: $accent-sea;
+          }
+        }
+      }
+    }
+
+    // ========================================================================
+    // Усложнённое задание 2.3.2 — Персонажи «Южного парка» на чистом HTML/CSS
+    // ========================================================================
+    section#southpark-scene {
+      @extend %section-frame;
+
+      .sp-stage {
+        position: relative;
+        width: 100%;
+        max-width: 960px;
+        height: 360px;
+        margin: ($spacing-unit * 3) auto;
+        background: linear-gradient(180deg, #74cbe4 0%, #8cd6eb 68%, #f8f9fa 68%);
+        border: 2px solid $border-strong;
+        overflow: hidden;
+
+        @include respond-to(mobile) {
+          height: 290px;
+        }
+
+        // Снежный склон на переднем плане
+        .sp-snow-ground {
+          position: absolute;
+          left: -10%;
+          right: -10%;
+          bottom: -45px;
+          height: 118px;
+          background-color: #ffffff;
+          border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+          z-index: 4;
+        }
+
+        // Горы с заснеженными вершинами
+        .sp-mountain {
+          position: absolute;
+          bottom: 45px;
+          width: 0;
+          height: 0;
+          z-index: 1;
+
+          &::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 0;
+          }
+
+          &.m-left {
+            left: -70px;
+            border-left: 220px solid transparent;
+            border-right: 220px solid transparent;
+            border-bottom: 290px solid #2b6f47;
+
+            &::after {
+              top: 0;
+              left: -82px;
+              border-left: 82px solid transparent;
+              border-right: 82px solid transparent;
+              border-bottom: 108px solid #ffffff;
+            }
+          }
+
+          &.m-mid {
+            left: 210px;
+            border-left: 250px solid transparent;
+            border-right: 250px solid transparent;
+            border-bottom: 315px solid #2f7b4f;
+            z-index: 2;
+
+            &::after {
+              top: 0;
+              left: -94px;
+              border-left: 94px solid transparent;
+              border-right: 94px solid transparent;
+              border-bottom: 118px solid #ffffff;
+            }
+          }
+
+          &.m-right {
+            right: -90px;
+            border-left: 230px solid transparent;
+            border-right: 230px solid transparent;
+            border-bottom: 280px solid #276440;
+
+            &::after {
+              top: 0;
+              left: -78px;
+              border-left: 78px solid transparent;
+              border-right: 78px solid transparent;
+              border-bottom: 95px solid #ffffff;
+            }
+          }
+        }
+
+        // Контейнер четверки персонажей
+        .sp-cast {
+          position: absolute;
+          left: 0;
+          right: 0;
+          bottom: 24px;
+          z-index: 10;
+          display: flex;
+          justify-content: center;
+          align-items: flex-end;
+          gap: 34px;
+
+          @include respond-to(tablet) {
+            transform: scale(0.8);
+            transform-origin: bottom center;
+          }
+
+          @include respond-to(mobile) {
+            transform: scale(0.56);
+            transform-origin: bottom center;
+            gap: 20px;
+          }
+        }
+
+        // Общие элементы лица персонажей
+        .sp-char {
+          position: relative;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+
+          .sp-head {
+            position: relative;
+            z-index: 5;
+            background-color: #f8d2b0;
+          }
+
+          .sp-eyes {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            z-index: 6;
+
+            .sp-eye {
+              width: 24px;
+              height: 30px;
+              background-color: #ffffff;
+              border-radius: 50%;
+              position: relative;
+
+              &:first-child {
+                transform: rotate(12deg);
+                margin-right: -3px;
+              }
+
+              &:last-child {
+                transform: rotate(-12deg);
+                margin-left: -3px;
+              }
+
+              &::after {
+                content: '';
+                position: absolute;
+                width: 4px;
+                height: 4px;
+                border-radius: 50%;
+                background-color: #111111;
+                top: 13px;
+              }
+
+              &:first-child::after {
+                right: 6px;
+              }
+
+              &:last-child::after {
+                left: 6px;
+              }
+            }
+          }
+
+          .sp-mouth {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 22px;
+            height: 8px;
+            border-bottom: 2px solid #222222;
+            border-radius: 0 0 50% 50%;
+            z-index: 6;
+          }
+
+          .sp-shoes {
+            width: 82px;
+            height: 8px;
+            background-color: #1c1c1c;
+            border-radius: 10px 10px 2px 2px;
+            margin-top: -2px;
+            z-index: 2;
+          }
+        }
+
+        // 1. Эрик Картман
+        .sp-cartman {
+          width: 146px;
+
+          .sp-head {
+            width: 124px;
+            height: 102px;
+            border-radius: 50% 50% 48% 48%;
+
+            // Бирюзовая шапка с жёлтой полосой и помпоном
+            .sp-hat {
+              position: absolute;
+              top: -12px;
+              left: 0;
+              width: 124px;
+              height: 52px;
+              background-color: #36b5c5;
+              border-radius: 62px 62px 12px 12px;
+              border-bottom: 9px solid #f2dc38;
+              z-index: 7;
+
+              &::before {
+                content: '';
+                position: absolute;
+                top: -11px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 34px;
+                height: 14px;
+                background-color: #f2dc38;
+                border-radius: 50%;
+              }
+            }
+
+            .sp-eyes {
+              top: 38px;
+            }
+
+            .sp-mouth {
+              bottom: 18px;
+              width: 20px;
+            }
+
+            // Двойной подбородок
+            .sp-chin {
+              position: absolute;
+              bottom: 6px;
+              left: 50%;
+              transform: translateX(-50%);
+              width: 58px;
+              height: 10px;
+              border-bottom: 1.5px solid rgba(90, 55, 35, 0.55);
+              border-radius: 0 0 50% 50%;
+            }
+          }
+
+          .sp-body {
+            position: relative;
+            width: 142px;
+            height: 76px;
+            margin-top: -18px;
+            background-color: #c71f37;
+            border-radius: 44% 44% 34% 34%;
+            z-index: 3;
+
+            &::before {
+              content: '';
+              position: absolute;
+              left: 50%;
+              top: 12px;
+              bottom: 6px;
+              width: 2px;
+              background-color: #70101e;
+              transform: translateX(-50%);
+            }
+
+            // Жёлтые варежки
+            .sp-hand {
+              position: absolute;
+              top: 24px;
+              width: 26px;
+              height: 22px;
+              background-color: #f2dc38;
+              border-radius: 50%;
+
+              &.left {
+                left: -10px;
+              }
+
+              &.right {
+                right: -10px;
+              }
+            }
+          }
+
+          .sp-pants {
+            width: 112px;
+            height: 18px;
+            margin-top: -8px;
+            background-color: #6b4328;
+            border-radius: 0 0 8px 8px;
+            z-index: 2;
+          }
+
+          .sp-shoes {
+            width: 118px;
+          }
+        }
+
+        // 2. Кайл Брофловски
+        .sp-kyle {
+          width: 116px;
+
+          .sp-head {
+            width: 102px;
+            height: 98px;
+            border-radius: 50%;
+
+            // Зелёная ушанка
+            .sp-hat {
+              position: absolute;
+              top: -22px;
+              left: -4px;
+              width: 110px;
+              height: 54px;
+              background-color: #46b632;
+              border-radius: 8px 8px 4px 4px;
+              z-index: 7;
+
+              &::before {
+                content: '';
+                position: absolute;
+                top: 12px;
+                left: 16px;
+                right: 16px;
+                height: 36px;
+                background-color: #218528;
+                border-radius: 4px;
+              }
+
+              .sp-flap {
+                position: absolute;
+                top: 28px;
+                width: 20px;
+                height: 54px;
+                background-color: #46b632;
+                border-radius: 10px;
+
+                &.left {
+                  left: -9px;
+                  transform: rotate(10deg);
+                }
+
+                &.right {
+                  right: -9px;
+                  transform: rotate(-10deg);
+                }
+              }
+            }
+
+            .sp-eyes {
+              top: 34px;
+            }
+
+            .sp-mouth {
+              bottom: 16px;
+            }
+          }
+
+          .sp-body {
+            position: relative;
+            width: 92px;
+            height: 66px;
+            margin-top: -10px;
+            background-color: #ea6118;
+            border-radius: 26px 26px 8px 8px;
+            z-index: 3;
+
+            // Зелёный воротник
+            &::before {
+              content: '';
+              position: absolute;
+              top: 2px;
+              left: 50%;
+              transform: translateX(-50%);
+              width: 48px;
+              height: 16px;
+              background-color: #25872c;
+              border-radius: 0 0 18px 18px;
+            }
+
+            // Молния
+            &::after {
+              content: '';
+              position: absolute;
+              top: 16px;
+              bottom: 4px;
+              left: 50%;
+              width: 2px;
+              background-color: #7d310a;
+              transform: translateX(-50%);
+            }
+
+            .sp-pocket {
+              position: absolute;
+              bottom: 14px;
+              width: 18px;
+              height: 18px;
+              border: 1.5px solid #7d310a;
+
+              &.left {
+                left: 14px;
+              }
+
+              &.right {
+                right: 14px;
+              }
+            }
+
+            .sp-hand {
+              position: absolute;
+              bottom: 6px;
+              width: 20px;
+              height: 20px;
+              background-color: #46b632;
+              border-radius: 50%;
+
+              &.left {
+                left: -8px;
+              }
+
+              &.right {
+                right: -8px;
+              }
+            }
+          }
+
+          .sp-pants {
+            width: 78px;
+            height: 18px;
+            background-color: #216d4c;
+            z-index: 2;
+          }
+        }
+
+        // 3. Стэн Марш
+        .sp-stan {
+          width: 112px;
+
+          .sp-head {
+            width: 102px;
+            height: 98px;
+            border-radius: 50%;
+
+            // Синяя шапка с красной окантовкой и помпоном
+            .sp-hat {
+              position: absolute;
+              top: -12px;
+              left: -2px;
+              width: 106px;
+              height: 50px;
+              background-color: #3f58a5;
+              border-radius: 55px 55px 6px 6px;
+              border-bottom: 12px solid #c9253a;
+              z-index: 7;
+
+              &::before {
+                content: '';
+                position: absolute;
+                top: -16px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 24px;
+                height: 24px;
+                background-color: #c9253a;
+                border-radius: 50%;
+              }
+            }
+
+            .sp-eyes {
+              top: 36px;
+            }
+
+            .sp-mouth {
+              bottom: 16px;
+            }
+          }
+
+          .sp-body {
+            position: relative;
+            width: 92px;
+            height: 66px;
+            margin-top: -10px;
+            background-color: #8b5b43;
+            border-radius: 26px 26px 8px 8px;
+            z-index: 3;
+
+            &::before {
+              content: '';
+              position: absolute;
+              top: 2px;
+              left: 50%;
+              transform: translateX(-50%);
+              width: 48px;
+              height: 16px;
+              background-color: #c9253a;
+              border-radius: 0 0 18px 18px;
+            }
+
+            &::after {
+              content: '';
+              position: absolute;
+              top: 16px;
+              bottom: 4px;
+              left: 50%;
+              width: 2px;
+              background-color: #4b2f21;
+              transform: translateX(-50%);
+            }
+
+            .sp-hand {
+              position: absolute;
+              bottom: 6px;
+              width: 20px;
+              height: 20px;
+              background-color: #c9253a;
+              border-radius: 50%;
+
+              &.left {
+                left: -8px;
+              }
+
+              &.right {
+                right: -8px;
+              }
+            }
+          }
+
+          .sp-pants {
+            width: 78px;
+            height: 18px;
+            background-color: #385898;
+            z-index: 2;
+          }
+        }
+
+        // 4. Кенни Маккормик
+        .sp-kenny {
+          width: 112px;
+
+          .sp-head {
+            width: 106px;
+            height: 102px;
+            border-radius: 50%;
+            background-color: #f06010;
+            @include flex-center();
+
+            // Коричневый внутренний ворот капюшона
+            .sp-hood-inner {
+              width: 68px;
+              height: 66px;
+              background-color: #6b3f20;
+              border-radius: 50%;
+              @include flex-center();
+              position: relative;
+
+              .sp-face-hole {
+                width: 52px;
+                height: 50px;
+                background-color: #f8d2b0;
+                border-radius: 50%;
+                position: relative;
+                overflow: hidden;
+              }
+            }
+
+            .sp-eyes {
+              top: 10px;
+
+              .sp-eye {
+                width: 21px;
+                height: 28px;
+              }
+            }
+          }
+
+          .sp-body {
+            position: relative;
+            width: 92px;
+            height: 66px;
+            margin-top: -12px;
+            background-color: #f06010;
+            border-radius: 26px 26px 8px 8px;
+            z-index: 3;
+
+            &::after {
+              content: '';
+              position: absolute;
+              top: 12px;
+              bottom: 4px;
+              left: 50%;
+              width: 2px;
+              background-color: #8f3706;
+              transform: translateX(-50%);
+            }
+
+            .sp-hand {
+              position: absolute;
+              bottom: 6px;
+              width: 20px;
+              height: 20px;
+              background-color: #6b3f20;
+              border-radius: 50%;
+
+              &.left {
+                left: -8px;
+              }
+
+              &.right {
+                right: -8px;
+              }
+            }
+          }
+
+          .sp-pants {
+            width: 78px;
+            height: 18px;
+            background-color: #e0530b;
+            z-index: 2;
+          }
+        }
+      }
+
+      .sp-notes {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: $spacing-unit * 2;
+        margin-top: $spacing-unit * 3;
+
+        @include respond-to(tablet) {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        @include respond-to(mobile) {
+          grid-template-columns: 1fr;
+        }
+
+        article {
+          @extend %editorial-card;
+          padding: $spacing-unit * 2;
+
+          h3 {
+            font-size: 1.15rem;
+          }
+
+          p {
+            font-size: 0.9rem;
+            margin-bottom: 0;
+            color: $ink-secondary;
+          }
+        }
+      }
+    }
+  }
+
+  // Фиксированная кнопка «Наверх» (position: fixed)
+  > a.back-to-top {
+    position: fixed;
+    right: $spacing-unit * 3;
+    bottom: $spacing-unit * 3;
+    width: 42px;
+    height: 42px;
+    @include flex-center();
+    background-color: $bg-ink;
+    color: $bg-surface;
+    border: 1px solid $bg-ink;
+    text-decoration: none;
+    font-family: $font-mono;
+    font-size: 1rem;
+    z-index: 90;
+    transition: background-color $transition-fast;
+
+    &:hover {
+      background-color: $accent-terracotta;
+      border-color: $accent-terracotta;
+    }
+
+    @include respond-to(mobile) {
+      right: $spacing-unit * 2;
+      bottom: $spacing-unit * 2;
+    }
+  }
+
+  // Подвал сайта
+  > footer.site-footer {
+    background-color: $bg-ink;
+    color: rgba($bg-paper, 0.85);
+    padding: ($spacing-unit * 4) 0;
+    margin-top: auto;
+
+    .footer-inner {
+      max-width: $container-max;
+      margin: 0 auto;
+      padding: 0 ($spacing-unit * 3);
+      @include flex-between(flex-start);
+      gap: $spacing-unit * 3;
+      flex-wrap: wrap;
+
+      @include respond-to(mobile) {
+        padding: 0 ($spacing-unit * 2);
+      }
+
+      p {
+        margin: 0 0 6px;
+        font-size: 0.9rem;
+      }
+
+      small {
+        font-family: $font-mono;
+        font-size: 0.74rem;
+        color: rgba($bg-paper, 0.65);
+      }
+
+      nav ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: $spacing-unit * 2;
+
+        a {
+          color: rgba($bg-paper, 0.8);
+          text-decoration: none;
+          font-family: $font-mono;
+          font-size: 0.76rem;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+
+          &:hover {
+            color: $bg-paper;
+            text-decoration: underline;
+          }
+        }
+      }
+    }
+  }
+}

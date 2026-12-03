@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Усложнённое задание 2.3.2: персонажи мультфильма Южный парк на чистом HTML и CSS без использования изображений.">
+  <title>South Park на чистом CSS — Таганрог</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Перейти к основному содержанию</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-title">Таганрог</span>
+        <span class="brand-subtitle">Историко-краеведческий путеводитель · Вариант № 3</span>
+      </a>
+      <div class="header-meta">
+        <div>Раздел: <strong>Усложнённое задание 2.3.2</strong></div>
+        <div>100% HTML + CSS · 0 изображений</div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="site-nav" aria-label="Основная навигация">
+    <div class="nav-inner">
+      <ul>
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="history.html">История</a></li>
+        <li><a href="infrastructure.html">Инфраструктура</a></li>
+        <li><a href="culture.html">Культура</a></li>
+        <li><a href="about.html">О разработчике</a></li>
+        <li><a href="contact.html">Обратная связь</a></li>
+        <li><a href="southpark.html" aria-current="page">South Park (CSS)</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <section class="page-intro">
+      <div class="breadcrumbs"><a href="index.html">Главная</a> / Задание 2.3.2 · South Park (CSS)</div>
+      <h1>Персонажи «Южного парка» на чистом HTML и CSS</h1>
+      <p>Реализация всех четырёх героев (Эрик Картман, Кайл Брофловски, Стэн Марш и Кенни Маккормик) на фоне заснеженных гор исключительно средствами CSS — без растровых изображений и SVG.</p>
+    </section>
+
+    <section id="southpark-scene" aria-labelledby="sp-heading">
+      <h2 id="sp-heading">Сцена (Pure CSS Art)</h2>
+      <p>Для построения сцены задействованы CSS-треугольники на границах (<code>border</code>), псевдоэлементы <code>::before</code> / <code>::after</code>, абсолютное позиционирование, <code>border-radius</code> и повороты <code>transform</code>.</p>
+
+      <div class="sp-stage" role="img" aria-label="Четыре персонажа Южного парка — Картман, Кайл, Стэн и Кенни — на фоне заснеженных зелёных гор и голубого неба">
+        <div class="sp-mountain m-left" aria-hidden="true"></div>
+        <div class="sp-mountain m-mid" aria-hidden="true"></div>
+        <div class="sp-mountain m-right" aria-hidden="true"></div>
+        <div class="sp-snow-ground" aria-hidden="true"></div>
+
+        <div class="sp-cast">
+          <!-- Эрик Картман -->
+          <div class="sp-char sp-cartman" title="Эрик Картман">
+            <div class="sp-head">
+              <div class="sp-hat"></div>
+              <div class="sp-eyes">
+                <div class="sp-eye"></div>
+                <div class="sp-eye"></div>
+              </div>
+              <div class="sp-mouth"></div>
+              <div class="sp-chin"></div>
+            </div>
+            <div class="sp-body">
+              <div class="sp-hand left"></div>
+              <div class="sp-hand right"></div>
+            </div>
+            <div class="sp-pants"></div>
+            <div class="sp-shoes"></div>
+          </div>
+
+          <!-- Кайл Брофловски -->
+          <div class="sp-char sp-kyle" title="Кайл Брофловски">
+            <div class="sp-head">
+              <div class="sp-hat">
+                <div class="sp-flap left"></div>
+                <div class="sp-flap right"></div>
+              </div>
+              <div class="sp-eyes">
+                <div class="sp-eye"></div>
+                <div class="sp-eye"></div>
+              </div>
+              <div class="sp-mouth"></div>
+            </div>
+            <div class="sp-body">
+              <div class="sp-pocket left"></div>
+              <div class="sp-pocket right"></div>
+              <div class="sp-hand left"></div>
+              <div class="sp-hand right"></div>
+            </div>
+            <div class="sp-pants"></div>
+            <div class="sp-shoes"></div>
+          </div>
+
+          <!-- Стэн Марш -->
+          <div class="sp-char sp-stan" title="Стэн Марш">
+            <div class="sp-head">
+              <div class="sp-hat"></div>
+              <div class="sp-eyes">
+                <div class="sp-eye"></div>
+                <div class="sp-eye"></div>
+              </div>
+              <div class="sp-mouth"></div>
+            </div>
+            <div class="sp-body">
+              <div class="sp-hand left"></div>
+              <div class="sp-hand right"></div>
+            </div>
+            <div class="sp-pants"></div>
+            <div class="sp-shoes"></div>
+          </div>
+
+          <!-- Кенни Маккормик -->
+          <div class="sp-char sp-kenny" title="Кенни Маккормик">
+            <div class="sp-head">
+              <div class="sp-hood-inner">
+                <div class="sp-face-hole">
+                  <div class="sp-eyes">
+                    <div class="sp-eye"></div>
+                    <div class="sp-eye"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="sp-body">
+              <div class="sp-hand left"></div>
+              <div class="sp-hand right"></div>
+            </div>
+            <div class="sp-pants"></div>
+            <div class="sp-shoes"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sp-notes">
+        <article>
+          <h3>Эрик Картман</h3>
+          <p>Широкий силуэт, бирюзовая шапка с жёлтым помпоном, двойной подбородок, красная куртка и жёлтые варежки.</p>
+        </article>
+        <article>
+          <h3>Кайл Брофловски</h3>
+          <p>Зелёная ушанка с боковыми клапанами (<code>transform: rotate</code>), оранжевая куртка с карманами и зелёным воротником.</p>
+        </article>
+        <article>
+          <h3>Стэн Марш</h3>
+          <p>Синяя шапка с красной окантовкой и круглым помпоном на <code>::before</code>, коричневая куртка и синие брюки.</p>
+        </article>
+        <article>
+          <h3>Кенни Маккормик</h3>
+          <p>Три вложенных концентрических слоя капюшона (оранжевый → коричневый → лицо) с выглядывающими глазами.</p>
+        </article>
+      </div>
+
+      <hr>
+
+      <h3>Техническая справка реализации</h3>
+      <pre><code>/* Пример построения заснеженных гор без изображений */
+.sp-mountain {
+  width: 0; height: 0;
+  border-left: 220px solid transparent;
+  border-right: 220px solid transparent;
+  border-bottom: 290px solid #2b6f47;
+}</code></pre>
+    </section>
+  </main>
+
+  <a class="back-to-top" href="#top" aria-label="Вернуться наверх">↑</a>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p><strong>Таганрог — Историко-краеведческий путеводитель</strong></p>
+        <small>Учебный проект по HTML5 и SCSS · Вариант № 3 · © 2026</small>
+      </div>
+      <nav aria-label="Навигация в подвале">
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="history.html">История</a></li>
+          <li><a href="infrastructure.html">Инфраструктура</a></li>
+          <li><a href="culture.html">Культура</a></li>
+          <li><a href="about.html">О разработчике</a></li>
+          <li><a href="contact.html">Обратная связь</a></li>
+          <li><a href="southpark.html">South Park</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
